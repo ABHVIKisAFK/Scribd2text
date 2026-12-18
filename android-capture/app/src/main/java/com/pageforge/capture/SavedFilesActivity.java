@@ -34,13 +34,10 @@ public class SavedFilesActivity extends Activity {
 
     @Override protected void onCreate(Bundle state) {
         super.onCreate(state);
-        getWindow().setStatusBarColor(BG);
-        getWindow().setNavigationBarColor(BG);
-        getWindow().getDecorView().setSystemUiVisibility(
-                View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR | View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR);
+        PageForgeStyle.applyBars(this);
         LinearLayout root=new LinearLayout(this);
         root.setOrientation(LinearLayout.VERTICAL);
-        root.setBackground(gradient(new int[]{Color.rgb(255,249,244),Color.rgb(255,241,229),Color.rgb(255,248,242)}));
+        root.setBackgroundColor(PageForgeStyle.background(this));
 
         LinearLayout header=new LinearLayout(this);
         header.setOrientation(LinearLayout.VERTICAL);
@@ -73,7 +70,7 @@ public class SavedFilesActivity extends Activity {
             }
             @Override protected void onLayout(boolean c,int l,int t,int r,int b) {}
         };
-        divider.setBackgroundColor(Color.rgb(241,224,209));
+        divider.setBackgroundColor(PageForgeStyle.stroke(this));
         root.addView(divider,new LinearLayout.LayoutParams(-1,dp(1)));
 
         ScrollView scroll=new ScrollView(this);
@@ -107,8 +104,8 @@ public class SavedFilesActivity extends Activity {
     private void renderTabs() {
         pdfTab.setText("PDFs  ·  "+pdfs.size());
         photoTab.setText("Photos  ·  "+photos.size());
-        pdfTab.setTextColor(selectedTab==0?TEXT:MUTED);
-        photoTab.setTextColor(selectedTab==1?TEXT:MUTED);
+        pdfTab.setTextColor(selectedTab==0?PageForgeStyle.primaryText(this):PageForgeStyle.mutedText(this));
+        photoTab.setTextColor(selectedTab==1?PageForgeStyle.primaryText(this):PageForgeStyle.mutedText(this));
         pdfIndicator.setBackgroundColor(selectedTab==0?ACCENT:Color.TRANSPARENT);
         photoIndicator.setBackgroundColor(selectedTab==1?ACCENT:Color.TRANSPARENT);
     }
@@ -207,8 +204,8 @@ public class SavedFilesActivity extends Activity {
         startActivity(Intent.createChooser(i,"Share "+e.name));
     }
     private Button actionButton(String value) {
-        Button b=new Button(this); b.setText(value); b.setAllCaps(false); b.setTextSize(12);
-        b.setTextColor(Color.rgb(177,77,29)); b.setTypeface(appFont(true));
+        Button b=new Button(this); b.setText(value); b.setAllCaps(false); b.setTextSize(PageForgeStyle.font(this,12));
+        b.setTextColor(PageForgeStyle.primaryText(this)); b.setTypeface(PageForgeStyle.typeface(this,Typeface.BOLD));
         b.setBackground(gradientRound(new int[]{Color.rgb(255,239,226),Color.rgb(255,226,203)},dp(13))); return b;
     }
     private LinearLayout card() {
@@ -220,8 +217,8 @@ public class SavedFilesActivity extends Activity {
         return b;
     }
     private TextView text(String value,int size,int color,boolean bold) {
-        TextView t=new TextView(this); t.setText(value); t.setTextSize(size); t.setTextColor(color);
-        t.setTypeface(appFont(bold)); return t;
+        TextView t=new TextView(this); t.setText(value); t.setTextSize(PageForgeStyle.font(this,size)); t.setTextColor(color==TEXT?PageForgeStyle.primaryText(this):color==MUTED?PageForgeStyle.mutedText(this):color);
+        t.setTypeface(PageForgeStyle.typeface(this,bold?Typeface.BOLD:Typeface.NORMAL)); return t;
     }
     private Typeface appFont(boolean bold) {
         try {

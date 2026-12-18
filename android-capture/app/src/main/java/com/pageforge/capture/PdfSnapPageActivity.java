@@ -59,14 +59,11 @@ public class PdfSnapPageActivity extends Activity {
 
     @Override protected void onCreate(Bundle state) {
         super.onCreate(state);
-        getWindow().setStatusBarColor(BG);
-        getWindow().setNavigationBarColor(BG);
-        getWindow().getDecorView().setSystemUiVisibility(
-                View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR | View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR);
+        PageForgeStyle.applyBars(this);
 
         LinearLayout root = new LinearLayout(this);
         root.setOrientation(LinearLayout.VERTICAL);
-        root.setBackground(gradient(new int[]{Color.rgb(255,249,244), Color.rgb(255,241,229), BG}));
+        root.setBackgroundColor(PageForgeStyle.background(this));
         ScrollView scroll = new ScrollView(this);
         scroll.setFillViewport(true);
         LinearLayout content = new LinearLayout(this);
@@ -133,7 +130,7 @@ public class PdfSnapPageActivity extends Activity {
         settings.addView(qualityHint, wrap());
         rebuildPdf = new CheckBox(this);
         rebuildPdf.setText("Also create a visual PDF from the images");
-        rebuildPdf.setTextColor(TEXT);
+        rebuildPdf.setTextColor(PageForgeStyle.primaryText(this));
         rebuildPdf.setTextSize(13);
         rebuildPdf.setButtonTintList(android.content.res.ColorStateList.valueOf(ACCENT));
         LinearLayout.LayoutParams rebuildParams = wrap();
@@ -144,7 +141,7 @@ public class PdfSnapPageActivity extends Activity {
         LinearLayout consent = card();
         permissionCheck = new CheckBox(this);
         permissionCheck.setText("I own this PDF or am authorised to reproduce its pages.");
-        permissionCheck.setTextColor(TEXT);
+        permissionCheck.setTextColor(PageForgeStyle.primaryText(this));
         permissionCheck.setTextSize(13);
         permissionCheck.setButtonTintList(android.content.res.ColorStateList.valueOf(ACCENT));
         consent.addView(permissionCheck, wrap());
@@ -345,8 +342,8 @@ public class PdfSnapPageActivity extends Activity {
         Button button = new Button(this);
         button.setText(value);
         button.setAllCaps(false);
-        button.setTextSize(14);
-        button.setTypeface(Typeface.create("sans-serif", Typeface.BOLD));
+        button.setTextSize(PageForgeStyle.font(this,14));
+        button.setTypeface(PageForgeStyle.typeface(this, Typeface.BOLD));
         button.setTextColor(primary ? Color.WHITE : Color.rgb(177,77,29));
         button.setBackground(gradientRound(primary
                 ? new int[]{Color.rgb(255,158,75), Color.rgb(224,83,27)}

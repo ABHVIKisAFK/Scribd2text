@@ -35,6 +35,7 @@ public class AutoScrollAccessibilityService extends AccessibilityService {
     private final Handler handler = new Handler(Looper.getMainLooper());
     private boolean scrolling;
     private boolean useMappedGesture;
+    private String scrollMode = "default";
     private boolean gestureInFlight;
     private boolean checkingScroll;
     private boolean scrollEventSeen;
@@ -51,15 +52,20 @@ public class AutoScrollAccessibilityService extends AccessibilityService {
         Log.i(TAG, "Accessibility scroll service connected.");
     }
 
-    public static boolean startAutoScroll() { return startAutoScroll(false); }
+    public static boolean startAutoScroll() { return startAutoScroll("default"); }
 
     public static boolean startAutoScroll(boolean mapped) {
+        return startAutoScroll(mapped ? "mapped" : "default");
+    }
+
+    public static boolean startAutoScroll(String mode) {
         AutoScrollAccessibilityService service = instance;
         if (service == null) return false;
         service.handler.removeCallbacks(service.scrollRunnable);
         service.handler.removeCallbacks(service.settleRunnable);
         service.scrolling = true;
-        service.useMappedGesture = mapped;
+        service.scrollMode = mode == null ? "default" : mode;
+        service.useMappedGesture = "mapped".equals(service.scrollMode);
         service.gestureInFlight = false;
         service.checkingScroll = false;
         service.consecutiveNoScrolls = 0;
@@ -126,6 +132,11 @@ public class AutoScrollAccessibilityService extends AccessibilityService {
 
         Path path = new Path();
         long gestureDuration = SWIPE_DURATION_MS;
+        float swipeStart = 0.82f;
+        float swipeEnd = 0.18f;
+        if ("scroll1".equals(scrollMode)) { swipeStart = 0.74f; swipeEnd = 0.26f; gestureDuration = 420L; }
+        else if ("scroll2".equals(scrollMode)) { swipeStart = 0.82f; swipeEnd = 0.18f; gestureDuration = 650L; }
+        else if ("scroll3".equals(scrollMode)) { swipeStart = 0.92f; swipeEnd = 0.08f; gestureDuration = 900L; }
         String savedPoints = useMappedGesture ? getSharedPreferences("pageforge", MODE_PRIVATE)
                 .getString("gesture_points", "") : "";
         long savedDuration = getSharedPreferences("pageforge", MODE_PRIVATE)

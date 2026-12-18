@@ -73,7 +73,7 @@ public class CaptureService extends Service {
     private String sessionFolder;
     private boolean stopping;
     private boolean autoScrollActive;
-    private boolean useMappedScroll;
+    private String selectedScrollMode = "default";
     private int autoScrollStartAttempts;
     private final Runnable autoScrollStartRunnable = this::tryStartAutoScroll;
 
@@ -107,7 +107,8 @@ public class CaptureService extends Service {
         }
 
         intervalMs = Math.max(1500, intent.getLongExtra(EXTRA_INTERVAL_MS, 1500));
-        useMappedScroll = "mapped".equals(intent.getStringExtra(EXTRA_SCROLL_MODE));
+        selectedScrollMode = intent.getStringExtra(EXTRA_SCROLL_MODE);
+        if (selectedScrollMode == null) selectedScrollMode = "default";
         sessionFolder = new SimpleDateFormat("yyyyMMdd_HHmmss", Locale.US).format(new Date());
         createNotificationChannel();
         startForeground(NOTIFICATION_ID, buildNotification());
@@ -139,7 +140,7 @@ public class CaptureService extends Service {
     private void tryStartAutoScroll() {
         if (stopping || projection == null || captureHandler == null) return;
         autoScrollStartAttempts++;
-        boolean started = AutoScrollAccessibilityService.startAutoScroll(useMappedScroll);
+        boolean started = AutoScrollAccessibilityService.startAutoScroll(selectedScrollMode);
         if (started) {
             autoScrollActive = true;
             Log.i(TAG, "Automatic downward scrolling scheduled after " + autoScrollStartAttempts + " attempt(s).");

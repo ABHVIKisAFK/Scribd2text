@@ -8,6 +8,6 @@ export default function handler(req, res) {
   return sendJson(res, 200, {
     ok: true,
     service: "pageforge-ai",
-    configured: Boolean(process.env.GROK_API_KEY || process.env.GROQ_API_KEY)
+    configured: Boolean(process.env.GEMINI_API_KEY || process.env.GROK_API_KEY || process.env.GROQ_API_KEY)
   });
 }

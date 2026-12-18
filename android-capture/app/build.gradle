@@ -12,14 +12,12 @@ android {
         applicationId "com.pageforge.capture"
         minSdk 29
         targetSdk 34
-        versionCode 12
-        versionName "0.3.1"
+        versionCode 13
+        versionName "0.3.4"
     }
 
     signingConfigs {
         release {
-            // The release key is supplied only by the release workflow.
-            // Never commit a keystore or passwords to this repository.
             if (releaseKeystorePath) {
                 storeFile file(releaseKeystorePath)
                 storePassword System.getenv("ANDROID_KEYSTORE_PASSWORD")
@@ -30,14 +28,10 @@ android {
     }
 
     buildTypes {
-        debug {
-            // Debug builds remain suitable for CI and local development only.
-        }
+        debug {}
         release {
             minifyEnabled false
-            if (releaseKeystorePath) {
-                signingConfig signingConfigs.release
-            }
+            if (releaseKeystorePath) signingConfig signingConfigs.release
         }
     }
 

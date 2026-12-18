@@ -24,11 +24,14 @@ public class ProjectionPermissionActivity extends Activity {
             return;
         }
         boolean hasMapped=getSharedPreferences("pageforge",MODE_PRIVATE).getString("gesture_points","").length()>0;
-        String[] modes=hasMapped?new String[]{"Default scroll","My mapped scroll"}:new String[]{"Default scroll","My mapped scroll (not saved yet)"};
+        String[] modes={"Default scroll","Scroll 1 · gentle","Scroll 2 · balanced","Scroll 3 · long swipe",hasMapped?"My mapped scroll":"My mapped scroll · not saved"};
         new AlertDialog.Builder(this)
                 .setTitle("Choose extraction scroll")
-                .setMessage("How should PageForge move through the document?")
-                .setSingleChoiceItems(modes,0,(dialog,which)->selectedScrollMode=which==1?"mapped":"default")
+                .setMessage("Select how PageForge should move through the document.")
+                .setSingleChoiceItems(modes,0,(dialog,which)->{
+                    String[] values={"default","scroll1","scroll2","scroll3","mapped"};
+                    selectedScrollMode=values[which];
+                })
                 .setNegativeButton("Cancel",(dialog,which)->finish())
                 .setPositiveButton("Continue",(dialog,which)->{
                     if("mapped".equals(selectedScrollMode)&&!hasMapped){

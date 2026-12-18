@@ -4,6 +4,7 @@ on:
   push:
     branches:
       - feature/android-mediaprojection-capture
+      - fix/pageforge-ux-ocr-ai
   pull_request:
     paths:
       - "android-capture/**"
@@ -24,10 +25,11 @@ jobs:
         uses: android-actions/setup-android@v4
         with:
           packages: "platforms;android-35 build-tools;35.0.0"
-      - name: Verify custom Hubhead font
+      - name: Verify custom Hubhead font source
         shell: bash
         run: |
-          FONT="android-capture/app/src/main/assets/fonts/hubhead.otf"
+          FONT="/tmp/hubhead.otf"
+          base64 --decode android-capture/app/src/main/assets/fonts/hubhead.otf.base64 > "$FONT"
           test -s "$FONT"
           test "$(stat -c%s "$FONT")" -gt 100000
       - name: Build debug APK
